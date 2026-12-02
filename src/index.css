@@ -1,0 +1,439 @@
+@import "tailwindcss";
+
+/*
+ * Theme: "Club kit".
+ * The identity of a serious academy: deep forest green, charcoal ink, chalk off-white,
+ * with lime used sparingly, the way a club uses its third kit colour.
+ *
+ * Type: Manrope for the interface, Barlow Condensed for sporting headlines and headline figures.
+ * IBM Plex Mono only for record IDs.
+ *
+ * Surfaces, from quiet to loud: canvas (off-white page) < white (working surfaces)
+ * < sage (secondary bands) < forest (featured panels). Most content sits on the canvas.
+ *
+ * Surfaces are flat. Separation comes from hairlines and rules, not shadows.
+ * The zinc scale is remapped to warm charcoal neutrals so every screen follows:
+ *   white      = surface (#FBFAF6)        zinc-50/100 = inset and secondary surfaces
+ *   zinc-200   = hairlines                zinc-500    = secondary text (5.9:1 on surface)
+ *   zinc-900   = charcoal ink, the primary text
+ * Receipts and invoices switch to plain white paper (.printable-document) so they print.
+ */
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Manrope', ui-sans-serif, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Corners: 6px on controls, 8px on surfaces, 10-12px on large media */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+
+  --color-canvas: #f1efe8;
+  --color-white: #fbfaf6;
+  --color-ink: #151816;
+
+  /* Sage: soft green-grey for secondary bands, between the canvas and forest */
+  --color-sage: #e6ebe1;
+  --color-sage-soft: #eef1ea;
+  --color-sage-line: #d3dccc;
+
+  /* Charcoal neutrals with a little warmth */
+  --color-zinc-50: #f6f5f0;
+  --color-zinc-100: #edebe4;
+  --color-zinc-200: #dedbd1;
+  --color-zinc-300: #c6c3b8;
+  --color-zinc-400: #918f86;
+  --color-zinc-500: #62625c;
+  --color-zinc-600: #4a4b46;
+  --color-zinc-700: #363834;
+  --color-zinc-800: #242724;
+  --color-zinc-900: #151816;
+  --color-zinc-950: #0c0e0d;
+
+  /* Forest: the club colour. Navigation, primary actions, money collected. */
+  --color-forest-50: #e8efea;
+  --color-forest-100: #cddcd2;
+  --color-forest-300: #7fa38d;
+  --color-forest-500: #2d6b4c;
+  --color-forest-600: #1f5a3e;
+  --color-forest-700: #164a32;
+  --color-forest-800: #103a28;
+  --color-forest-900: #0b2b1e;
+  --color-forest-950: #071d14;
+
+  /* Lime: the accent. Active states, the current month, highlights on dark. Never body text on light. */
+  --color-lime: #c8f04c;
+  --color-lime-soft: #edf8cc;
+  --color-lime-deep: #4c6a0b;
+
+  /* Primary action = forest */
+  --color-accent: #133f2b;
+  --color-accent-hover: #1a5139;
+  --color-accent-fg: #f4f3ec;
+  --color-accent-soft: #edf8cc;
+  --color-accent-deep: #1f5a3e;
+
+  /* Status: forest (paid), ochre (due today), signal red (overdue), steel (part-paid) */
+  --color-emerald-50: #e8f0ea;
+  --color-emerald-100: #cadecf;
+  --color-emerald-500: #2f7f55;
+  --color-emerald-600: #23704a;
+  --color-emerald-700: #195a3a;
+  --color-emerald-800: #12442b;
+
+  --color-amber-50: #fbf2dc;
+  --color-amber-100: #f2dfae;
+  --color-amber-500: #d69a1d;
+  --color-amber-600: #b67f0c;
+  --color-amber-700: #855b00;
+  --color-amber-800: #614200;
+
+  --color-red-50: #fbebe7;
+  --color-red-100: #f3cec6;
+  --color-red-400: #de7360;
+  --color-red-500: #cf4630;
+  --color-red-600: #b73a25;
+  --color-red-700: #942d1c;
+  --color-red-800: #702215;
+
+  --color-sky-50: #e8eef4;
+  --color-sky-100: #cbd9e6;
+  --color-sky-500: #3e6f99;
+  --color-sky-600: #305e86;
+  --color-sky-700: #254b6c;
+  --color-sky-800: #1a3650;
+
+  /* Hairlines instead of drop shadows. Only floating layers (menus, sheets) get depth. */
+  --shadow-card: 0 0 0 1px var(--color-zinc-200);
+  --shadow-hover: 0 0 0 1px var(--color-zinc-400);
+  --shadow-pop: 0 0 0 1px var(--color-zinc-300), 0 18px 40px -16px rgb(12 20 16 / 0.28);
+  --shadow-sheet: -1px 0 0 0 var(--color-zinc-300), -28px 0 60px -30px rgb(12 20 16 / 0.35);
+  --shadow-glow: 0 0 0 1px var(--color-lime);
+
+  --animate-sheet-in: sheet-in 240ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-pop-in: pop-in 160ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-toast-in: toast-in 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+
+  @keyframes sheet-in {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { transform: translateY(-3px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes toast-in {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+}
+
+/* ======================================================================
+ * Base
+ * ====================================================================== */
+
+@layer base {
+  /* Pointer cursor on everything that can be clicked */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab'],
+  [role='option']:not([aria-disabled='true']),
+  [role='menuitem']:not(:disabled),
+  [role='combobox']:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary,
+  label:has(> input[type='checkbox']),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  input[type='date']:not(:disabled)::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /*
+   * The ground under every screen: a sparse scatter of small sports icons (football, tennis ball,
+   * shuttlecock, whistle, trophy, stopwatch), fainter than the hairline borders. Icons are small and
+   * far apart, so text that sits on the canvas always has clear ground around it.
+   */
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-zinc-900);
+    background-color: var(--color-canvas);
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%20viewBox%3D%270%200%20320%20320%27%20fill%3D%27none%27%20stroke%3D%27%231f5a3e%27%20stroke-opacity%3D%270.085%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20transform%3D%27translate(28%2034)%20rotate(-12%2012%2012)%20scale(0.85)%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Cpath%20d%3D%27m12%207.6%203.3%202.4-1.2%203.9H9.9L8.7%2010z%27%2F%3E%3Cpath%20d%3D%27M12%207.6V3.2M15.3%2010l4.2-1.4M14.1%2013.9l2.6%203.6M9.9%2013.9l-2.6%203.6M8.7%2010%204.5%208.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(178%2022)%20rotate(18%2012%2012)%20scale(0.8)%27%3E%3Cpath%20d%3D%27M8.6%2015.4%204.2%206.6l4.9-2.4%206.3%2011.2%27%2F%3E%3Cpath%20d%3D%27M6.6%205.4%2011%2014M9.1%204.3l3.4%209.9%27%2F%3E%3Ccircle%20cx%3D%2713.6%27%20cy%3D%2717.4%27%20r%3D%273.1%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(262%20132)%20rotate(0%2012%2012)%20scale(0.8)%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Cpath%20d%3D%27M5.6%205.6a9%209%200%200%201%200%2012.8M18.4%205.6a9%209%200%200%200%200%2012.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(102%20150)%20rotate(-18%2012%2012)%20scale(0.8)%27%3E%3Cpath%20d%3D%27M3%209h9l2-2h3v2.5a5%205%200%201%201-5%205.5H8a5%205%200%200%201-5-5z%27%2F%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%2714%27%20r%3D%271.4%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(36%20248)%20rotate(8%2012%2012)%20scale(0.8)%27%3E%3Cpath%20d%3D%27M8%2021h8M12%2017v4M7%204h10v5a5%205%200%200%201-10%200z%27%2F%3E%3Cpath%20d%3D%27M7%206H4v1a3%203%200%200%200%203%203M17%206h3v1a3%203%200%200%201-3%203%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(206%20236)%20rotate(-8%2012%2012)%20scale(0.8)%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2714%27%20r%3D%277%27%2F%3E%3Cpath%20d%3D%27M12%2014V10.5M10%203h4M12%203v4M18%208l1.5-1.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-size: 320px 320px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest-600);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+}
+
+/* ======================================================================
+ * Page entrance: one short, quiet rise. Content should feel settled, not performed.
+ * ====================================================================== */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.page-reveal > * > * {
+  animation: rise 420ms cubic-bezier(0.2, 0.75, 0.1, 1) both;
+}
+.page-reveal > * > *:nth-child(1) { animation-delay: 0ms; }
+.page-reveal > * > *:nth-child(2) { animation-delay: 50ms; }
+.page-reveal > * > *:nth-child(3) { animation-delay: 100ms; }
+.page-reveal > * > *:nth-child(n + 4) { animation-delay: 150ms; }
+
+.stagger > * {
+  animation: rise 420ms cubic-bezier(0.2, 0.75, 0.1, 1) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+
+/* ======================================================================
+ * Sport motion. Short, purposeful, and off when reduced motion is requested.
+ * ====================================================================== */
+
+/* Pitch and court markings draw themselves in, like a groundsman lining the field */
+@keyframes draw-lines {
+  from { stroke-dashoffset: 1400; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-lines > * {
+  stroke-dasharray: 1400;
+  animation: draw-lines 2.4s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+/* Chart bars rise from the baseline, staggered by month */
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+}
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Progress bars sprint out from the start line */
+@keyframes bar-sprint {
+  from { transform: scaleX(0); }
+}
+.bar-sprint {
+  transform-origin: left;
+  animation: bar-sprint 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Squad sheet: places fill in one after another, like a team sheet being read out */
+@keyframes tick-in {
+  from { opacity: 0; transform: translateY(4px) skewX(-10deg); }
+}
+.tick-in {
+  animation: tick-in 260ms ease-out both;
+}
+
+/* Live indicator, as on a match scoreboard */
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(200 240 76 / 0.7); }
+  70% { box-shadow: 0 0 0 7px rgb(200 240 76 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(200 240 76 / 0); }
+}
+.live-dot {
+  animation: live-pulse 1.8s ease-out infinite;
+}
+
+/* Loader: a ball bouncing on its shadow */
+@keyframes ball-bounce {
+  0%, 100% { transform: translateY(0) scale(1.12, 0.86); animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  12% { transform: translateY(-2px) scale(1); }
+  50% { transform: translateY(-26px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.2); }
+}
+@keyframes ball-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.3; }
+  50% { transform: scaleX(0.5); opacity: 0.12; }
+}
+.ball-bounce { animation: ball-bounce 900ms infinite; }
+.ball-shadow { animation: ball-shadow 900ms infinite; }
+
+/* ======================================================================
+ * Utilities
+ * ====================================================================== */
+
+@layer utilities {
+  /* Amounts in tables and lists: tabular figures, same family */
+  .num {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+    letter-spacing: -0.01em;
+  }
+  /* Scoreboard figures: condensed, heavy, tabular */
+  .score {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+  /* Headlines: condensed uppercase, like a fixture poster */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 0.92;
+  }
+  /* Editorial titles: Barlow Condensed in sentence case */
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  /* Small uppercase labels: section kickers, table heads, tags */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+  }
+  .condensed {
+    font-family: var(--font-display);
+  }
+  /* Small sport icons in white for dark bars: the header's quiet sports hint */
+  .sport-strip {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27360%27%20height%3D%2756%27%20viewBox%3D%270%200%20360%2056%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.07%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20transform%3D%27translate(14%2018)%20rotate(-12%2012%2012)%20scale(0.75)%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Cpath%20d%3D%27m12%207.6%203.3%202.4-1.2%203.9H9.9L8.7%2010z%27%2F%3E%3Cpath%20d%3D%27M12%207.6V3.2M15.3%2010l4.2-1.4M14.1%2013.9l2.6%203.6M9.9%2013.9l-2.6%203.6M8.7%2010%204.5%208.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(86%208)%20rotate(16%2012%2012)%20scale(0.7)%27%3E%3Cpath%20d%3D%27M8.6%2015.4%204.2%206.6l4.9-2.4%206.3%2011.2%27%2F%3E%3Cpath%20d%3D%27M6.6%205.4%2011%2014M9.1%204.3l3.4%209.9%27%2F%3E%3Ccircle%20cx%3D%2713.6%27%20cy%3D%2717.4%27%20r%3D%273.1%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(158%2024)%20rotate(0%2012%2012)%20scale(0.7)%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Cpath%20d%3D%27M5.6%205.6a9%209%200%200%201%200%2012.8M18.4%205.6a9%209%200%200%200%200%2012.8%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(230%2010)%20rotate(-14%2012%2012)%20scale(0.7)%27%3E%3Cpath%20d%3D%27M3%209h9l2-2h3v2.5a5%205%200%201%201-5%205.5H8a5%205%200%200%201-5-5z%27%2F%3E%3Ccircle%20cx%3D%2715%27%20cy%3D%2714%27%20r%3D%271.4%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate(302%2022)%20rotate(8%2012%2012)%20scale(0.7)%27%3E%3Cpath%20d%3D%27M8%2021h8M12%2017v4M7%204h10v5a5%205%200%200%201-10%200z%27%2F%3E%3Cpath%20d%3D%27M7%206H4v1a3%203%200%200%200%203%203M17%206h3v1a3%203%200%200%201-3%203%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-size: 360px 56px;
+    background-repeat: repeat-x;
+    background-position: left center;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-zinc-300) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Fine diagonal hatch, used for "not yet due" and empty capacity */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, var(--color-zinc-300) 0 1px, transparent 1px 5px);
+  }
+}
+
+/* ======================================================================
+ * Paper: receipts and invoices use plain white, printable colours
+ * ====================================================================== */
+
+.printable-document {
+  --color-white: #ffffff;
+  --color-ink: #151816;
+
+  /* Sage: soft green-grey for secondary bands, between the canvas and forest */
+  --color-sage: #e6ebe1;
+  --color-sage-soft: #eef1ea;
+  --color-sage-line: #d3dccc;
+  --color-zinc-50: #f6f7f5;
+  --color-zinc-100: #f0f1ef;
+  --color-zinc-200: #e3e5e2;
+  --color-zinc-300: #cfd3cf;
+  --color-zinc-400: #90968f;
+  --color-zinc-500: #646a65;
+  --color-zinc-600: #4c524e;
+  --color-zinc-700: #383d3a;
+  --color-zinc-800: #242826;
+  --color-zinc-900: #151816;
+  color: var(--color-zinc-900);
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print,
+  aside,
+  header {
+    display: none !important;
+  }
+
+  .print-root {
+    position: static !important;
+    inset: auto !important;
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .printable-document {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .overflow-y-auto,
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+}

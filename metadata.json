@@ -1,0 +1,6 @@
+{
+  "name": "ApexSport Fee & Invoice Management ERP",
+  "description": "Enterprise Sports Program Fee, Payment, Installment & Invoice Management System with automated receipting, audit trails, and MIS reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
